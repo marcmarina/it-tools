@@ -1,0 +1,27 @@
+namespace: default
+
+image:
+  repository: corentinth/it-tools
+  tag: latest
+  pullPolicy: IfNotPresent
+
+container:
+  port: 80
+
+deployment:
+  replicaCount: 1
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 250Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  host: it-tools.marc-lab.dev
